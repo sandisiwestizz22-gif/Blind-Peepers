@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blind Peepers | AI Terminal</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        body { background-color: #0f172a; color: #e2e8f0; font-family: 'Inter', sans-serif; }
+        .tv-card { background: #1e293b; border: 1px solid #334155; border-radius: 4px; }
+        .neon-glow { text-shadow: 0 0 10px rgba(56, 189, 248, 0.5); }
+        .ai-pulse { animation: pulse 2s infinite; }
+        @keyframes pulse { 0% { opacity: 1; } 50% { opacity: 0.5; } 100% { opacity: 1; } }
+    </style>
+</head>
+<body class="h-screen flex flex-col overflow-hidden">
+
+    <header class="border-b border-slate-700 bg-[#131722] px-6 py-3 flex justify-between items-center">
+        <div class="flex items-center gap-4">
+            <h1 class="text-xl font-black tracking-tighter text-sky-400 neon-glow">BLIND PEEPERS</h1>
+            <div class="h-6 w-[1px] bg-slate-700"></div>
+            <div class="flex gap-4 text-xs font-medium text-slate-400">
+                <span>BTC/USD <span class="text-green-400">+2.4%</span></span>
+                <span>ETH/USD <span class="text-red-400">-0.8%</span></span>
+            </div>
+        </div>
+        <div class="flex items-center gap-4">
+            <span class="text-[10px] bg-sky-500/10 text-sky-400 px-2 py-1 rounded border border-sky-500/20">PEEP ENGINE V2.1 ACTIVE</span>
+            <button class="bg-sky-600 hover:bg-sky-500 text-white text-xs px-4 py-2 rounded font-bold transition">Connect Wallet</button>
+        </div>
+    </header>
+
+    <main class="flex-1 flex overflow-hidden">
+        <aside class="w-14 border-r border-slate-700 bg-[#131722] flex flex-col items-center py-4 gap-6 text-slate-500">
+            <div class="cursor-pointer hover:text-sky-400">📊</div>
+            <div class="cursor-pointer hover:text-sky-400">📐</div>
+            <div class="cursor-pointer hover:text-sky-400">🔍</div>
+            <div class="cursor-pointer hover:text-sky-400">🔔</div>
+        </aside>
+
+        <section class="flex-1 p-4 flex flex-col gap-4">
+            <div class="tv-card flex-1 p-4 relative">
+                <div class="absolute top-6 left-6 z-10">
+                    <h2 class="text-2xl font-bold">Market Trajectory</h2>
+                    <p class="text-xs text-slate-400">Interval: 1H | AI Confidence: <span id="confidence" class="text-sky-400">88%</span></p>
+                </div>
+                <canvas id="mainChart"></canvas>
+            </div>
+
+            <div class="h-48 flex gap-4">
+                <div class="tv-card w-1/3 p-4 flex flex-col justify-center items-center">
+                    <span class="text-xs text-slate-400 uppercase tracking-widest">Current Signal</span>
+                    <div id="signal-text" class="text-4xl font-black text-green-400 ai-pulse">STRONG BUY</div>
+                    <div class="text-[10px] mt-2 text-slate-500 text-center">AI Analysis: RSI Oversold + Fibonacci Support cluster detected.</div>
+                </div>
+                
+                <div class="tv-card flex-1 p-4">
+                    <h3 class="text-xs font-bold text-slate-400 uppercase mb-4">Sentiment Analysis</h3>
+                    <div class="space-y-4">
+                        <div class="w-full bg-slate-800 h-2 rounded-full">
+                            <div class="bg-sky-500 h-2 rounded-full w-[70%]"></div>
+                        </div>
+                        <div class="flex justify-between text-[10px] text-slate-400 font-mono">
+                            <span>BEARISH (30%)</span>
+                            <span>BULLISH (70%)</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <aside class="w-72 border-l border-slate-700 bg-[#131722] p-4">
+            <h3 class="text-xs font-bold text-slate-500 mb-4">AI WATCHLIST</h3>
+            <div class="space-y-2">
+                <div class="flex justify-between text-sm p-2 hover:bg-slate-800 rounded cursor-pointer">
+                    <span class="font-bold">TSLA</span>
+                    <span class="text-green-400">↑ PEEP</span>
+                </div>
+                <div class="flex justify-between text-sm p-2 hover:bg-slate-800 rounded cursor-pointer">
+                    <span class="font-bold">NVDA</span>
+                    <span class="text-green-400">↑ PEEP</span>
+                </div>
+                <div class="flex justify-between text-sm p-2 hover:bg-slate-800 rounded cursor-pointer">
+                    <span class="font-bold">AAPL</span>
+                    <span class="text-red-400">↓ DIVE</span>
+                </div>
+            </div>
+        </aside>
+    </main>
+
+    <script>
+        const ctx = document.getElementById('mainChart').getContext('2d');
+        
+        // Generate pseudo-random candle data
+        const labels = Array.from({length: 24}, (_, i) => `${i}:00`);
+        const historicalData = Array.from({length: 18}, () => Math.floor(Math.random() * 50) + 150);
+        const predictedData = [...Array(17).fill(null), historicalData[17], 205, 215, 225, 220, 235];
+
+        new Chart(ctx, {
+            type: 'line',
+            data: {
+                labels: labels,
+                datasets: [
+                    {
+                        label: 'Price Action',
+                        data: historicalData,
+                        borderColor: '#38bdf8',
+                        backgroundColor: 'rgba(56, 189, 248, 0.1)',
+                        fill: true,
+                        tension: 0.3,
+                        borderWidth: 2
+                    },
+                    {
+                        label: 'AI Peep Projection',
+                        data: predictedData,
+                        borderColor: '#a78bfa',
+                        borderDash: [5, 5],
+                        borderWidth: 2,
+                        pointRadius: 0
+                    }
+                ]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: { legend: { display: false } },
+                scales: {
+                    y: { grid: { color: '#334155' }, ticks: { color: '#64748b' } },
+                    x: { grid: { display: false }, ticks: { color: '#64748b' } }
+                }
+            }
+        });
+
+        // Simple logic simulation
+        setInterval(() => {
+            const conf = Math.floor(Math.random() * (99 - 85 + 1)) + 85;
+            document.getElementById('confidence').innerText = conf + '%';
+        }, 3000);
+    </script>
+</body>
+</html>
